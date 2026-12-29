@@ -55,26 +55,24 @@ none.Unwrap()  // panics
 
 ## Ergonomics
 
-Use of a package like this may be pervasive if you really commit to it. This
-package was inspired by Rust's options implemenation. It might be worth
-considering dropping the repetative `option.` preceding the variants. Since
-importing names into the global namespace is to be avoided, the following
-import pattern may work for you:
+If you often construct options of the same type, you can give the constructors
+short local names. Go can infer `int` in a call like `option.Some(2)`, but when
+assigning the function itself to a variable you need to supply the type argument.
 
 ```go
+package main
+
 import (
-    "fmt"
+	"fmt"
 
-    "github.com/BooleanCat/option"
-)
-
-var (
-    Some = option.Some
-    None = option.None
+	"github.com/BooleanCat/option"
 )
 
 func main() {
-    two := Some(2)
-    fmt.Println(two)
+	Some := option.Some[int]
+	None := option.None[int]
+
+	fmt.Println(Some(2).UnwrapOr(0)) // 2
+	fmt.Println(None().UnwrapOr(0))  // 0
 }
 ```
