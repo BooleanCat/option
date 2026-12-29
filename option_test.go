@@ -8,6 +8,17 @@ import (
 	"github.com/BooleanCat/option/internal/assert"
 )
 
+func Example_localConstructors() {
+	Some := option.Some[int]
+	None := option.None[int]
+
+	fmt.Println(Some(2).UnwrapOr(0))
+	fmt.Println(None().UnwrapOr(0))
+	// Output:
+	// 2
+	// 0
+}
+
 func ExampleOption_Unwrap() {
 	fmt.Println(option.Some(4).Unwrap())
 	// Output: 4
